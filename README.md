@@ -3,11 +3,12 @@
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/TpM4QUH8Djox7cjDaNpup5/2zTgJzKbD2m3nXCf5LKvqS/tree/master.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/TpM4QUH8Djox7cjDaNpup5/2zTgJzKbD2m3nXCf5LKvqS/tree/master)
 [![codecov](https://codecov.io/gh/pnagoorkar/Baubit.Reflection/branch/master/graph/badge.svg)](https://codecov.io/gh/pnagoorkar/Baubit.Reflection)<br/>
 [![NuGet](https://img.shields.io/nuget/v/Baubit.Reflection.svg)](https://www.nuget.org/packages/Baubit.Reflection/)
-![.NET Standard 2.0](https://img.shields.io/badge/.NET%20Standard-2.0-512BD4?logo=dotnet&logoColor=white)<br/>
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![NuGet](https://img.shields.io/nuget/dt/Baubit.Reflection.svg)](https://www.nuget.org/packages/Baubit.Reflection) <br/>
+![.NET Standard 2.0](https://img.shields.io/badge/.NET%20Standard-2.0-512BD4?logo=dotnet&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)<br/>
 [![Known Vulnerabilities](https://snyk.io/test/github/pnagoorkar/Baubit.Reflection/badge.svg)](https://snyk.io/test/github/pnagoorkar/Baubit.Reflection)
 
-A utility library for .NET that provides enhanced reflection capabilities with functional error handling using FluentResults. This library simplifies common reflection tasks such as assembly resolution, type resolution, and assembly-qualified name formatting.
+A utility library for .NET that provides enhanced reflection capabilities with functional error handling using Baubit.Traceability. This library simplifies common reflection tasks such as assembly resolution, type resolution, and assembly-qualified name formatting.
 
 ## Features
 
@@ -15,7 +16,7 @@ A utility library for .NET that provides enhanced reflection capabilities with f
 - **Type Resolution**: Safe type resolution with descriptive error handling
 - **Assembly Name Formatting**: Generate clean, simplified assembly-qualified type names (Baubit format)
 - **Resource Reading**: Read embedded resources from assemblies with error handling
-- **Functional Error Handling**: All operations return `Result<T>` types for safe error handling using FluentResults
+- **Functional Error Handling**: All operations return `Result<T>` types for safe error handling using Baubit.Traceability
 
 ## Installation
 
@@ -84,7 +85,7 @@ var result = TypeResolver.TryResolveType(assemblyQualifiedName);
 
 if (result.IsSuccess)
 {
-    Type resolvedType = result.Value;
+    Type resolvedType = result.Unwrap();
     Console.WriteLine($"Resolved type: {resolvedType.FullName}");
 }
 else
@@ -108,7 +109,7 @@ var result = type.GetBaubitFormattedAssemblyQualifiedName();
 if (result.IsSuccess)
 {
     // Returns type name without Version, Culture, PublicKeyToken
-    Console.WriteLine(result.Value);
+    Console.WriteLine(result.Unwrap());
     // Example: System.Collections.Generic.Dictionary`2[[System.String],[System.Collections.Generic.List`1[[System.Int32]]]]
 }
 ```
@@ -125,7 +126,7 @@ var result = await assembly.ReadResource("MyNamespace.EmbeddedFile.txt");
 
 if (result.IsSuccess)
 {
-    string content = result.Value;
+    string content = result.Unwrap();
     Console.WriteLine($"Resource content: {content}");
 }
 else
@@ -145,7 +146,7 @@ var result = typeof(MyService).CreateInstance<IMyService>(
 );
 if (result.IsSuccess)
 {
-    var service = result.Value;
+    var service = result.Unwrap();
 }
 ```
 
@@ -161,7 +162,7 @@ var result = await stream.ReadStringAsync();
 
 if (result.IsSuccess)
 {
-    Console.WriteLine(result.Value); // "Hello, World!"
+    Console.WriteLine(result.Unwrap()); // "Hello, World!"
 }
 ```
 
@@ -193,7 +194,7 @@ if (result.IsSuccess)
 
 ## Dependencies
 
-- **FluentResults**: For functional error handling
+- **Baubit.Traceability**: For functional error handling
 - **Baubit.Traceability**: For custom error reason types
 
 ## Development

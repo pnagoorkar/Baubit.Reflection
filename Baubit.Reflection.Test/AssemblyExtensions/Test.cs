@@ -324,10 +324,10 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.DoesNotContain("Version=", result.Value);
-            Assert.DoesNotContain("Culture=", result.Value);
-            Assert.DoesNotContain("PublicKeyToken=", result.Value);
-            Assert.Contains("System.String", result.Value);
+            Assert.DoesNotContain("Version=", result.Unwrap());
+            Assert.DoesNotContain("Culture=", result.Unwrap());
+            Assert.DoesNotContain("PublicKeyToken=", result.Unwrap());
+            Assert.Contains("System.String", result.Unwrap());
         }
 
         [Fact]
@@ -341,9 +341,9 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.DoesNotContain("Version=", result.Value);
-            Assert.DoesNotContain("Culture=", result.Value);
-            Assert.DoesNotContain("PublicKeyToken=", result.Value);
+            Assert.DoesNotContain("Version=", result.Unwrap());
+            Assert.DoesNotContain("Culture=", result.Unwrap());
+            Assert.DoesNotContain("PublicKeyToken=", result.Unwrap());
         }
 
         [Fact]
@@ -357,9 +357,9 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.DoesNotContain("Version=", result.Value);
-            Assert.DoesNotContain("Culture=", result.Value);
-            Assert.DoesNotContain("PublicKeyToken=", result.Value);
+            Assert.DoesNotContain("Version=", result.Unwrap());
+            Assert.DoesNotContain("Culture=", result.Unwrap());
+            Assert.DoesNotContain("PublicKeyToken=", result.Unwrap());
         }
 
         [Fact]
@@ -373,10 +373,10 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.DoesNotContain("Version=", result.Value);
-            Assert.DoesNotContain("Culture=", result.Value);
-            Assert.DoesNotContain("PublicKeyToken=", result.Value);
-            Assert.Contains("Baubit.Reflection.Test.AssemblyExtensions.Test", result.Value);
+            Assert.DoesNotContain("Version=", result.Unwrap());
+            Assert.DoesNotContain("Culture=", result.Unwrap());
+            Assert.DoesNotContain("PublicKeyToken=", result.Unwrap());
+            Assert.Contains("Baubit.Reflection.Test.AssemblyExtensions.Test", result.Unwrap());
         }
 
         [Fact]
@@ -390,9 +390,9 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.DoesNotContain("Version=", result.Value);
-            Assert.DoesNotContain("Culture=", result.Value);
-            Assert.DoesNotContain("PublicKeyToken=", result.Value);
+            Assert.DoesNotContain("Version=", result.Unwrap());
+            Assert.DoesNotContain("Culture=", result.Unwrap());
+            Assert.DoesNotContain("PublicKeyToken=", result.Unwrap());
         }
 
         [Fact]
@@ -406,8 +406,8 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.DoesNotContain("Version=", result.Value);
-            Assert.Contains("OuterClass+InnerClass", result.Value);
+            Assert.DoesNotContain("Version=", result.Unwrap());
+            Assert.Contains("OuterClass+InnerClass", result.Unwrap());
         }
 
         [Fact]
@@ -421,7 +421,7 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.DoesNotContain("Version=", result.Value);
+            Assert.DoesNotContain("Version=", result.Unwrap());
         }
 
         #endregion
@@ -440,7 +440,7 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(content, result.Value);
+            Assert.Equal(content, result.Unwrap());
         }
 
         [Fact]
@@ -454,7 +454,7 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Empty(result.Value);
+            Assert.Empty(result.Unwrap());
         }
 
         [Fact]
@@ -483,7 +483,7 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(content, result.Value);
+            Assert.Equal(content, result.Unwrap());
         }
 
         [Fact]
@@ -498,7 +498,7 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(content, result.Value);
+            Assert.Equal(content, result.Unwrap());
         }
 
         [Fact]
@@ -513,8 +513,8 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(10000, result.Value.Length);
-            Assert.Equal(content, result.Value);
+            Assert.Equal(10000, result.Unwrap().Length);
+            Assert.Equal(content, result.Unwrap());
         }
 
         [Fact]
@@ -529,7 +529,7 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(content, result.Value);
+            Assert.Equal(content, result.Unwrap());
         }
 
         [Fact]
@@ -640,8 +640,8 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.Equal(0, result.Value.Value);
+            Assert.NotNull(result.Unwrap());
+            Assert.Equal(0, result.Unwrap().Value);
         }
 
         [Fact]
@@ -655,8 +655,8 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.Equal(42, result.Value.Value);
+            Assert.NotNull(result.Unwrap());
+            Assert.Equal(42, result.Unwrap().Value);
         }
 
         [Fact]
@@ -672,9 +672,9 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.Equal("John", result.Value.Name);
-            Assert.Equal(25, result.Value.Age);
+            Assert.NotNull(result.Unwrap());
+            Assert.Equal("John", result.Unwrap().Name);
+            Assert.Equal(25, result.Unwrap().Age);
         }
 
         [Fact]
@@ -690,8 +690,8 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.Equal("test value", result.Value.GetValue());
+            Assert.NotNull(result.Unwrap());
+            Assert.Equal("test value", result.Unwrap().GetValue());
         }
 
         [Fact]
@@ -722,9 +722,9 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.Null(result.Value.Name);
-            Assert.Null(result.Value.Count);
+            Assert.NotNull(result.Unwrap());
+            Assert.Null(result.Unwrap().Name);
+            Assert.Null(result.Unwrap().Count);
         }
 
         [Fact]
@@ -741,8 +741,8 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.Equal(values, result.Value.Values);
+            Assert.NotNull(result.Unwrap());
+            Assert.Equal(values, result.Unwrap().Values);
         }
 
         [Fact]
@@ -758,7 +758,7 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
+            Assert.NotNull(result.Unwrap());
         }
 
         [Fact]
@@ -789,8 +789,8 @@ namespace Baubit.Reflection.Test.AssemblyExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.IsType<TestService>(result.Value);
+            Assert.NotNull(result.Unwrap());
+            Assert.IsType<TestService>(result.Unwrap());
         }
 
         [Fact]

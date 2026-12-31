@@ -15,7 +15,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(string), result.Value);
+            Assert.Equal(typeof(string), result.Unwrap());
         }
 
         [Fact]
@@ -29,7 +29,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(Test), result.Value);
+            Assert.Equal(typeof(Test), result.Unwrap());
         }
 
         [Fact]
@@ -86,7 +86,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(List<int>), result.Value);
+            Assert.Equal(typeof(List<int>), result.Unwrap());
         }
 
         [Fact]
@@ -100,7 +100,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(Dictionary<string, List<int>>), result.Value);
+            Assert.Equal(typeof(Dictionary<string, List<int>>), result.Unwrap());
         }
 
         [Fact]
@@ -114,7 +114,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(int[]), result.Value);
+            Assert.Equal(typeof(int[]), result.Unwrap());
         }
 
         [Fact]
@@ -128,7 +128,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(OuterTestClass.InnerTestClass), result.Value);
+            Assert.Equal(typeof(OuterTestClass.InnerTestClass), result.Unwrap());
         }
 
         [Fact]
@@ -155,7 +155,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(string), result.Value);
+            Assert.Equal(typeof(string), result.Unwrap());
         }
 
         [Fact]
@@ -183,7 +183,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(int?), result.Value);
+            Assert.Equal(typeof(int?), result.Unwrap());
         }
 
         [Fact]
@@ -197,7 +197,7 @@ namespace Baubit.Reflection.Test.TypeResolver
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(typeof(IEnumerable<int>), result.Value);
+            Assert.Equal(typeof(IEnumerable<int>), result.Unwrap());
         }
 
         // Helper class for nested type testing

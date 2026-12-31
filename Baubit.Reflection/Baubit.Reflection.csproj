@@ -15,8 +15,8 @@
     <SignAssembly>$(SignAssembly)</SignAssembly>
     <AssemblyOriginatorKeyFile>$(KeyFilePath)</AssemblyOriginatorKeyFile>
     <EmitCompilerGeneratedFiles>false</EmitCompilerGeneratedFiles>
-    <Description>A utility library for providing enhanced reflection capabilities with functional error handling. Features include safe type resolution, version-aware assembly name comparison, simplified assembly-qualified name formatting, and embedded resource reading using FluentResults for robust error handling.</Description>
-    <PackageTags>reflection;assembly;type-resolution;fluent-results;error-handling;utilities;assembly-loading;type-loader;baubit</PackageTags>
+    <Description>A utility library for providing enhanced reflection capabilities with functional error handling. Features include safe type resolution, version-aware assembly name comparison, simplified assembly-qualified name formatting, and embedded resource reading using Baubit.Traceability for robust error handling.</Description>
+    <PackageTags>reflection;assembly;type-resolution;error-handling;utilities;assembly-loading;type-loader;baubit</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
@@ -24,8 +24,14 @@
     <None Include="../LICENSE" Pack="true" PackagePath="." />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Baubit.Traceability" Version="2025.48.1" />
+  <!-- Use project reference when UseLocalBaubitDependencies is true -->
+  <ItemGroup Condition="'$(UseLocalBaubitDependencies)' == 'true'">
+    <ProjectReference Include="$(BaubitTraceabilityProjectPath)" />
+  </ItemGroup>
+
+  <!-- Use package reference when UseLocalBaubitDependencies is false -->
+  <ItemGroup Condition="'$(UseLocalBaubitDependencies)' != 'true'">
+    <PackageReference Include="Baubit.Traceability" />
   </ItemGroup>
 
 </Project>

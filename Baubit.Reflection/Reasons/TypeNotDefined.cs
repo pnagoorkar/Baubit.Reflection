@@ -2,7 +2,7 @@
 
 namespace Baubit.Reflection.Reasons
 {
-    public sealed class TypeNotDefined : AReason
+    public sealed class TypeNotDefined : Reason
     {
         public TypeNotDefined(string assemblyQualifiedName) : base($"Undefined type: {assemblyQualifiedName}", default)
         {
