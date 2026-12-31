@@ -1,10 +1,10 @@
-﻿using System;
+﻿using Baubit.Traceability;
+using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using FluentResults;
 
 namespace Baubit.Reflection
 {
@@ -99,7 +99,7 @@ namespace Baubit.Reflection
         /// );
         /// if (result.IsSuccess)
         /// {
-        ///     var service = result.Value;
+        ///     var service = result.Unwrap();
         /// }
         /// </code>
         /// </example>
